@@ -46,7 +46,7 @@
                     <td>{{ c.descripcion ?: '—' }}</td>
                     <td>{{ c.num_servicios }}</td>
                     <td class="admin__acciones">
-                        <a href="/admin/categorias?editar={{ c.id_categoria }}" class="admin__boton">Editar</a>
+                        <a href="/admin/categorias?editar={{ c.id_categoria }}" class="admin__boton admin__boton--editar">Editar</a>
                         <form method="post" action="/admin/categorias/borrar/{{ c.id_categoria }}"
                               onsubmit="return confirm('{{ aviso|e('js') }}')">
                             <button type="submit" class="admin__boton admin__boton--peligro">Borrar</button>

@@ -55,6 +55,18 @@
         </ol>
     </section>
 
+    {# * Vídeo de presentación (alojado en Google Drive) #}
+    {# ! El vídeo tiene que estar compartido como "Cualquier persona con el enlace" o no se verá #}
+    <section class="video" aria-labelledby="titulo-video">
+        <h2 id="titulo-video">Mira cómo funciona</h2>
+
+        <div class="video__marco">
+            <iframe src="https://drive.google.com/file/d/13qnnJ5bY-bwlobixe4D9O7nakMXwwRTL/preview"
+                    title="Vídeo de presentación de HoraXHora"
+                    allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </section>
+
     {# * Comunidad: fotos de profesionales trabajando #}
     <section class="comunidad" aria-labelledby="titulo-comunidad">
         <h2 id="titulo-comunidad">Profesionales como tú</h2>
@@ -83,26 +95,6 @@
                 <figcaption>Reformas y obras</figcaption>
             </figure>
         </div>
-    </section>
-
-    {# * Categorías. TODO: pasar "categorias" desde el controlador con el DAO #}
-    <section class="categorias" aria-labelledby="titulo-categorias">
-        <h2 id="titulo-categorias">Explora por categoría</h2>
-
-        <ul class="categorias__grid">
-            {% for categoria in categorias|default([
-                {id_categoria: 1, nombre: 'Hogar y reparaciones'},
-                {id_categoria: 2, nombre: 'Clases y formación'},
-                {id_categoria: 3, nombre: 'Informática'},
-                {id_categoria: 4, nombre: 'Electricidad'}
-            ]) %}
-                <li>
-                    <a href="/servicios?categoria={{ categoria.id_categoria }}" class="categoria">
-                        {{ categoria.nombre }}
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
     </section>
 
     {# * Llamada a la acción final (solo sin sesión) #}

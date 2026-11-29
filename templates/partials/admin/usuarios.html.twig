@@ -135,7 +135,7 @@
                         </span>
                     </td>
                     <td class="admin__acciones">
-                        <a href="/admin/usuarios?{{ {busqueda: busqueda ?: null, editar: u.id_usuario}|url_encode }}" class="admin__boton">Editar</a>
+                        <a href="/admin/usuarios?{{ {busqueda: busqueda ?: null, editar: u.id_usuario}|url_encode }}" class="admin__boton admin__boton--editar">Editar</a>
 
                         {# ! Al admin (yo) no le ponemos botones de baja ni de borrar #}
                         {% if u.id_usuario != id_admin %}

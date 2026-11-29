@@ -79,7 +79,7 @@
                     <td>{{ s.num_ofertas }}</td>
                     <td class="admin__acciones">
                         {# * Mantenemos el filtro al editar para que el servicio siga en la lista #}
-                        <a href="/admin/servicios?{{ {categoria: filtro_categoria ?: null, editar: s.id_servicio}|url_encode }}" class="admin__boton">Editar</a>
+                        <a href="/admin/servicios?{{ {categoria: filtro_categoria ?: null, editar: s.id_servicio}|url_encode }}" class="admin__boton admin__boton--editar">Editar</a>
                         <form method="post" action="/admin/servicios/borrar/{{ s.id_servicio }}"
                               onsubmit="return confirm('{{ aviso|e('js') }}')">
                             <button type="submit" class="admin__boton admin__boton--peligro">Borrar</button>
