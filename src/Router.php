@@ -129,6 +129,14 @@ class Router
                 }
                 break;
 
+            case 'foto':
+                if ($method === 'POST') {
+                    $controller->subirFoto();
+                } else {
+                    $this->responderError(405, 'Método no permitido');
+                }
+                break;
+
             default:
                 $this->responderError(404, 'Página no encontrada');
                 break;

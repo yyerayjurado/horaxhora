@@ -18,7 +18,7 @@ class OfertaDao
         $sql = "SELECT o.id_oferta, o.puntos_hora, o.descripcion_personal,
                        s.nombre AS servicio,
                        c.id_categoria, c.nombre AS categoria,
-                       u.id_usuario AS id_profesional, u.nombre AS profesional,
+                       u.id_usuario AS id_profesional, u.nombre AS profesional, u.foto,
                        AVG(v.puntuacion) AS media_valoracion,
                        COUNT(v.id_valoracion) AS num_valoraciones
                 FROM ofertas_profesionales o

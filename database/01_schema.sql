@@ -43,6 +43,8 @@ CREATE TABLE usuarios (
     -- ! Añadido al enunciado: las cuentas del registro público esperan a que el admin las apruebe
     -- ? Por defecto TRUE para que los seeds y los usuarios creados por el admin entren aprobados
                           aprobado       BOOLEAN NOT NULL DEFAULT TRUE,
+    -- * Nombre del archivo de la foto de perfil (NULL = sin foto, se enseñan las iniciales)
+                          foto           VARCHAR(255) NULL,
     -- ! Nadie puede quedarse en negativo
                           CONSTRAINT chk_saldo_positivo CHECK (puntos_saldo >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

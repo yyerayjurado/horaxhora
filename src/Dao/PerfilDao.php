@@ -35,7 +35,7 @@ class PerfilDao
     {
         try {
             $stmt = $this->conexion->prepare(
-                'SELECT id_usuario, nombre, apellidos, email, telefono, rol, puntos_saldo, fecha_registro
+                'SELECT id_usuario, nombre, apellidos, email, telefono, rol, puntos_saldo, fecha_registro, foto
                  FROM usuarios WHERE id_usuario = ?'
             );
             $stmt->execute([$id]);
@@ -127,6 +127,18 @@ class PerfilDao
             return $stmt->execute([$nombre, $apellidos, $email, $telefono, $id]);
         } catch (PDOException $e) {
             // ! Salta aquí si el email ya existe (UNIQUE)
+            error_log($e->getMessage());
+            return false;
+        }
+    }
+
+    // * Guarda solo el nombre del archivo, la carpeta la pone la plantilla
+    public function actualizarFoto(int $id, string $foto): bool
+    {
+        try {
+            $stmt = $this->conexion->prepare('UPDATE usuarios SET foto = ? WHERE id_usuario = ?');
+            return $stmt->execute([$foto, $id]);
+        } catch (PDOException $e) {
             error_log($e->getMessage());
             return false;
         }

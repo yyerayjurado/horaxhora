@@ -1,3 +1,6 @@
 vendor/
 .env
 .DS_Store
+# * Fotos de perfil subidas por los usuarios (solo se guarda la carpeta)
+public/uploads/perfiles/*
+!public/uploads/perfiles/.gitkeep

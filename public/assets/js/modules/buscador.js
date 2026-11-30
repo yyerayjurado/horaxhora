@@ -59,7 +59,16 @@ function pintarOfertas(ofertas) {
         tarjeta.querySelector('.oferta__puntos').textContent = `${oferta.puntos_hora} pts/h`;
         tarjeta.querySelector('.oferta__servicio').textContent = oferta.servicio;
         tarjeta.querySelector('.oferta__descripcion').textContent = oferta.descripcion_personal ?? '';
-        tarjeta.querySelector('.oferta__avatar').textContent = oferta.profesional.charAt(0);
+        // * Con foto se pone la imagen; sin foto, la inicial del nombre
+        const avatar = tarjeta.querySelector('.oferta__avatar');
+        if (oferta.foto) {
+            const imagen = document.createElement('img');
+            imagen.src = `/uploads/perfiles/${oferta.foto}`;
+            imagen.alt = '';
+            avatar.appendChild(imagen);
+        } else {
+            avatar.textContent = oferta.profesional.charAt(0);
+        }
         tarjeta.querySelector('.oferta__nombre').textContent = oferta.profesional;
         tarjeta.querySelector('.oferta__valoracion').textContent = textoValoracion(oferta);
         tarjeta.querySelector('.oferta__profesional').href = `/profesional/${oferta.id_profesional}`;

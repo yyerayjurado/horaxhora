@@ -10,4 +10,5 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 # ! Rutas desde la raíz del proyecto (context: .), no desde la carpeta Docker/
 COPY xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+COPY uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 COPY apache.conf /etc/apache2/sites-available/000-default.conf

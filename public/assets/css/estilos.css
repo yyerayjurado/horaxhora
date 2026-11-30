@@ -368,7 +368,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline
     text-decoration: none;
 }
 .oferta__avatar {
-    width: 38px; height: 38px; border-radius: 50%;
+    width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
     background-color: var(--verde); color: var(--blanco);
     font-weight: 800; line-height: 38px; text-align: center;
 }
@@ -412,7 +412,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline
     font-size: 1.75em; font-weight: 700; line-height: 80px;
     text-align: center;
 }
+.perfil__avatar { overflow: hidden; flex-shrink: 0; }
+/* * object-fit: cover recorta la foto para que llene el círculo sin deformarse */
+.perfil__avatar img, .oferta__avatar img { width: 100%; height: 100%; object-fit: cover; }
 .perfil__info { flex: 1; }
+.perfil__foto { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.85em; }
+.perfil__foto label { font-weight: 600; }
+.perfil__foto .boton { margin-top: 0; padding: 6px 14px; }
 .perfil__info h1 { margin-bottom: 4px; font-size: 1.7em; }
 .perfil__meta { margin: 0; font-size: 0.9em; color: var(--gris); }
 .perfil__stats { display: flex; gap: 16px; }
@@ -714,6 +720,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--verde); outline
     /* * Perfil */
     .perfil__grid, .ofertas { grid-template-columns: 1fr; }
     .perfil__cabecera { flex-direction: column; text-align: center; }
+    .perfil__foto { flex-direction: column; }
     /* * Páginas internas: menos espacio alrededor */
     .admin { padding: 24px 16px 48px; }
     .admin__titulo { font-size: 1.6em; }

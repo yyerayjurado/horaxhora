@@ -16,13 +16,25 @@
 
     {# * Cabecera: datos básicos + saldo + valoración #}
     <section class="perfil__cabecera">
-        <div class="perfil__avatar" aria-hidden="true">
-            {{ usuario.nombre|first|upper }}{{ usuario.apellidos|first|upper }}
+        {# * Con foto se enseña la imagen; sin foto, las iniciales #}
+        <div class="perfil__avatar">
+            {% if usuario.foto %}
+                <img src="/uploads/perfiles/{{ usuario.foto }}" alt="Foto de perfil de {{ usuario.nombre }}">
+            {% else %}
+                <span aria-hidden="true">{{ usuario.nombre|first|upper }}{{ usuario.apellidos|first|upper }}</span>
+            {% endif %}
         </div>
 
         <div class="perfil__info">
             <h1>{{ usuario.nombre }} {{ usuario.apellidos }}</h1>
             <p class="perfil__meta">Miembro desde {{ usuario.fecha_registro|date('d/m/Y') }}</p>
+
+            {# ! enctype="multipart/form-data": sin esto el archivo no llega a $_FILES #}
+            <form action="/perfil/foto" method="POST" enctype="multipart/form-data" class="perfil__foto">
+                <label for="foto">{{ usuario.foto ? 'Cambiar foto' : 'Añadir foto' }}</label>
+                <input type="file" id="foto" name="foto" accept="image/jpeg, image/png, image/webp" required>
+                <button type="submit" class="boton">Subir</button>
+            </form>
         </div>
 
         <div class="perfil__stats">
