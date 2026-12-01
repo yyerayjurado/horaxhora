@@ -7,6 +7,7 @@ use App\Dao\TruequeDao;
 use App\Dao\UsuarioDao;
 use App\Dao\ValoracionDao;
 use Twig\Environment;
+use App\Service\Session;
 
 // * Mi agenda
 // * GET /agenda                    -> la página (vacía, la rellena agenda.js)
@@ -25,7 +26,7 @@ class AgendaController
     public function panel(): void
     {
         // ! Sin sesión no hay agenda: lo mandamos al login
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             header('Location: /login');
             exit();
         }
@@ -39,14 +40,14 @@ class AgendaController
         header('Content-Type: application/json; charset=utf-8');
 
         // ! Sin sesión, error 401 (no autorizado)
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             http_response_code(401);
             echo json_encode(['ok' => false, 'error' => 'Tienes que iniciar sesión']);
             return;
         }
 
         // ! El usuario SIEMPRE sale de la sesión, nunca de la URL
-        $idUsuario = $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
         $dao = new TruequeDao();
 
         echo json_encode([
@@ -61,14 +62,14 @@ class AgendaController
     {
         header('Content-Type: application/json; charset=utf-8');
 
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             http_response_code(401);
             echo json_encode(['ok' => false, 'error' => 'Tienes que iniciar sesión'], JSON_UNESCAPED_UNICODE);
             return;
         }
 
         // ! El usuario SIEMPRE sale de la sesión: el DAO comprueba que el trueque es suyo
-        $idUsuario = $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
         $dao = new TruequeDao();
 
         if ($accion == 'aceptar') {
@@ -159,7 +160,7 @@ class AgendaController
 
         // * Saldo nuevo en la sesión (el header lo usa) y en la respuesta (para cambiarlo sin recargar)
         $saldo = (new UsuarioDao())->obtenerSaldo($idUsuario);
-        $_SESSION['usuario']['puntos_saldo'] = $saldo;
+        Session::cambiarDato('puntos_saldo', $saldo);
 
         echo json_encode(['ok' => true, 'mensaje' => $texto, 'saldo' => $saldo], JSON_UNESCAPED_UNICODE);
     }

@@ -6,6 +6,7 @@ namespace App\Controllers;
 use App\Dao\OfertaDao;
 use App\Dao\ServicioDao;
 use Twig\Environment;
+use App\Service\Session;
 
 class OfertaController
 {
@@ -41,7 +42,7 @@ class OfertaController
     public function paginaCrear(): void
     {
         // ! Sin sesión, al login
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             header('Location: /login');
             exit();
         }
@@ -54,12 +55,12 @@ class OfertaController
     {
         header('Content-Type: application/json; charset=utf-8');
 
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             $this->responderJson(401, ['ok' => false, 'error' => 'Tienes que iniciar sesión']);
             return;
         }
 
-        $idUsuario = $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
 
         $this->responderJson(200, [
             'ok' => true,
@@ -73,13 +74,13 @@ class OfertaController
     {
         header('Content-Type: application/json; charset=utf-8');
 
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             $this->responderJson(401, ['ok' => false, 'error' => 'Tienes que iniciar sesión']);
             return;
         }
 
         // ! El profesional sale de la sesión, nunca de lo que mande el JS
-        $idUsuario = $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
 
         // * Los datos llegan como JSON
         $datos = json_decode(file_get_contents('php://input'), true) ?? [];

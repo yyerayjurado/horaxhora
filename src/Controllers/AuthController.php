@@ -10,6 +10,7 @@ use App\Service\MailOptions;
 use App\Service\MailService;
 use App\Service\PdfService;
 use Twig\Environment;
+use App\Service\Session;
 
 class AuthController
 {
@@ -21,7 +22,7 @@ class AuthController
     public function login(): void
     {
         // * Si ya está logueado, lo mandamos al inicio
-        if (isset($_SESSION['usuario'])) {
+        if (Session::estaLogueado()) {
             header('Location: /');
             exit();
         }
@@ -48,12 +49,12 @@ class AuthController
                 $error = 'Tu cuenta está dada de baja. Contacta con el administrador.';
             } else {
                 // * Guardar datos en la sesión (nunca la contraseña)
-                $_SESSION['usuario'] = [
+                Session::guardarUsuario([
                     'id'           => $usuario->getId(),
                     'nombre'       => $usuario->getNombre(),
                     'rol'          => $usuario->getRol(),
                     'puntos_saldo' => $usuario->getPuntosSaldo(),
-                ];
+                ]);
 
                 header('Location: /');
                 exit();
@@ -69,7 +70,7 @@ class AuthController
     // * GET /registro: página de registro de respaldo (por si falla el modal)
     public function registro(): void
     {
-        if (isset($_SESSION['usuario'])) {
+        if (Session::estaLogueado()) {
             header('Location: /');
             exit();
         }
@@ -84,7 +85,7 @@ class AuthController
     public function registroFormulario(): void
     {
         // ! Si ya está logueado no tiene sentido darle el formulario
-        if (isset($_SESSION['usuario'])) {
+        if (Session::estaLogueado()) {
             http_response_code(403);
             echo '<p>Ya has iniciado sesión.</p>';
             return;
@@ -191,7 +192,7 @@ class AuthController
     // * Cierra la sesión y vuelve al login
     public function logout(): void
     {
-        session_destroy();
+        Session::cerrar();
         header('Location: /login');
         exit();
     }

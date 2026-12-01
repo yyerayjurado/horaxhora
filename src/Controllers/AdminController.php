@@ -12,6 +12,7 @@ use App\Service\MailOptions;
 use App\Service\MailService;
 use App\Service\PdfService;
 use Twig\Environment;
+use App\Service\Session;
 
 // * Panel de administración
 // * GET  /admin/{seccion}                -> enseña la sección
@@ -28,7 +29,7 @@ class AdminController
     // ! Si no es admin, lo mandamos al inicio
     private function comprobarAdmin(): void
     {
-        if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['rol'] != 'ADMIN') {
+        if (!Session::esAdmin()) {
             header('Location: /');
             exit();
         }
@@ -37,7 +38,7 @@ class AdminController
     // * Guarda el mensaje que se enseña después de la redirección
     private function mensaje(string $texto, bool $esError = false): void
     {
-        $_SESSION['admin_mensaje'] = ['texto' => $texto, 'error' => $esError];
+        Session::guardarMensaje($texto, $esError);
     }
 
     // * ===== GET: pintar la sección =====
@@ -59,8 +60,7 @@ class AdminController
         }
 
         // * Recogemos el mensaje de la última acción y lo borramos para que salga solo una vez
-        $mensaje = $_SESSION['admin_mensaje'] ?? null;
-        unset($_SESSION['admin_mensaje']);
+        $mensaje = Session::sacarMensaje();
 
         // * Si en la URL viene ?editar=5, el formulario se rellena con ese registro
         $editarId = (int) ($_GET['editar'] ?? 0);
@@ -107,7 +107,7 @@ class AdminController
             $datos['usuarios'] = $usuarios;
             $datos['lista_pendientes'] = $usuarioDao->listarPendientes();
             $datos['busqueda'] = $busqueda;
-            $datos['id_admin'] = $_SESSION['usuario']['id'];
+            $datos['id_admin'] = Session::idUsuario();
 
             foreach ($usuarios as $usuario) {
                 if ($usuario['id_usuario'] == $editarId) {
@@ -268,7 +268,7 @@ class AdminController
         }
 
         // ! El admin no puede darse de baja ni borrarse a sí mismo
-        if ($id == $_SESSION['usuario']['id']) {
+        if ($id == Session::idUsuario()) {
             $this->mensaje('No puedes hacer esto con tu propia cuenta', true);
             return;
         }

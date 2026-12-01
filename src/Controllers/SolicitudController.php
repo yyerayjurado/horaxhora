@@ -8,6 +8,7 @@ use App\Dao\TruequeDao;
 use App\Dao\UsuarioDao;
 use DateTime;
 use DateTimeZone;
+use App\Service\Session;
 
 // * Solicitar un servicio a otro profesional
 // * POST /api/solicitudes  -> lo llama buscador.js desde el modal "Solicitar"
@@ -18,13 +19,13 @@ class SolicitudController
         header('Content-Type: application/json; charset=utf-8');
 
         // ! Solo puede solicitar quien ha iniciado sesión
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             $this->responderJson(401, ['ok' => false, 'error' => 'Tienes que iniciar sesión para solicitar un servicio']);
             return;
         }
 
         // ! El cliente SIEMPRE sale de la sesión, nunca de lo que mande el JS
-        $idCliente = $_SESSION['usuario']['id'];
+        $idCliente = Session::idUsuario();
 
         // * Los datos llegan en el cuerpo de la petición como JSON
         $datos = json_decode(file_get_contents('php://input'), true) ?? [];

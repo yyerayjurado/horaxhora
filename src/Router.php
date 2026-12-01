@@ -13,6 +13,7 @@ use App\Controllers\SolicitudController;
 use App\Dao\UsuarioDao;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use App\Service\Session;
 
 class Router
 {
@@ -20,12 +21,12 @@ class Router
 
     public function __construct()
     {
-        session_start();
+        Session::iniciar();
 
         // * El saldo puede cambiar aunque el usuario no haga nada (cuando le pagan un trueque),
         // * así que en cada página lo volvemos a leer de la BD para que el header salga bien
-        if (isset($_SESSION['usuario'])) {
-            $_SESSION['usuario']['puntos_saldo'] = (new UsuarioDao())->obtenerSaldo($_SESSION['usuario']['id']);
+        if (Session::estaLogueado()) {
+            Session::cambiarDato('puntos_saldo', (new UsuarioDao())->obtenerSaldo(Session::idUsuario()));
         }
 
         // * Configuración de Twig
@@ -34,7 +35,7 @@ class Router
 
         // * Variables disponibles en todas las plantillas
         $this->twig->addGlobal('app_nombre', 'HoraXHora');
-        $this->twig->addGlobal('usuario', $_SESSION['usuario'] ?? null);
+        $this->twig->addGlobal('usuario', Session::usuario());
     }
 
     public function dispatch(): void

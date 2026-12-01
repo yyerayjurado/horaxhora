@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Dao\PerfilDao;
 use Twig\Environment;
+use App\Service\Session;
 
 class PerfilController
 {
@@ -18,12 +19,12 @@ class PerfilController
     // * GET /perfil: muestra los datos, las ofertas y la valoración del usuario
     public function mostrar(string $mensaje = '', string $error = ''): void
     {
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             header('Location: /login');
             exit();
         }
 
-        $idUsuario = (int) $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
         $valoracion = $this->dao->obtenerValoracion($idUsuario);
 
         echo $this->twig->render('pages/perfil.html.twig', [
@@ -41,12 +42,12 @@ class PerfilController
     // * POST /perfil/actualizar: guarda los datos personales
     public function actualizar(): void
     {
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             header('Location: /login');
             exit();
         }
 
-        $idUsuario = (int) $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
         $nombre    = trim($_POST['nombre'] ?? '');
         $apellidos = trim($_POST['apellidos'] ?? '');
         $email     = trim($_POST['email'] ?? '');
@@ -59,7 +60,7 @@ class PerfilController
 
         if ($this->dao->actualizarUsuario($idUsuario, $nombre, $apellidos, $email, $telefono)) {
             // * Refrescamos la sesión para que el header muestre el nombre nuevo
-            $_SESSION['usuario']['nombre'] = $nombre;
+            Session::cambiarDato('nombre', $nombre);
             $this->mostrar('Datos actualizados correctamente');
         } else {
             $this->mostrar('', 'No se han podido guardar los cambios (¿email ya en uso?)');
@@ -69,12 +70,12 @@ class PerfilController
     // * POST /perfil/foto: sube o cambia la foto de perfil
     public function subirFoto(): void
     {
-        if (!isset($_SESSION['usuario'])) {
+        if (!Session::estaLogueado()) {
             header('Location: /login');
             exit();
         }
 
-        $idUsuario = (int) $_SESSION['usuario']['id'];
+        $idUsuario = Session::idUsuario();
         $archivo = $_FILES['foto'] ?? null;
 
         // ! Si el archivo supera post_max_size, PHP descarta el formulario entero y $_FILES llega vacío
